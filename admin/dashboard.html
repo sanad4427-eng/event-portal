@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">Admin Panel</h2>
+    <ul>
+      <li class="active"><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="pending-events.html">Pending Events</a></li>
+      <li><a href="users.html">Registered Users</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="../user/login.html">Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <h1>Dashboard Overview</h1>
+
+    <!-- TOP CARDS -->
+    <div class="card-stats d-flex gap-4 mb-4">
+
+      <div class="card text-center p-3 bg-light" style="cursor:pointer" onclick="window.location.href='pending-events.html'">
+        <h3>Pending Approval</h3>
+        <p id="pendingEvents">0</p>
+      </div>
+
+      <div class="card text-center p-3 bg-light" style="cursor:pointer" onclick="window.location.href='users.html'">
+        <h3>Registered Users</h3>
+        <p id="totalUsers">0</p>
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <h2>Latest Pending Events</h2>
+    <table class="table table-striped" id="latestPendingTable">
+      <thead>
+        <tr>
+          <th>Event Name</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      updateDashboardCards();
+      loadLatestPending();
+
+      // تحديث تلقائي كل 2 ثانية
+      setInterval(() => {
+        updateDashboardCards();
+        loadLatestPending();
+      }, 2000);
+    });
+
+    function updateDashboardCards() {
+      const pendingEvents = JSON.parse(localStorage.getItem("pendingEvents")) || [];
+
+      // عدد Pending
+      const pendingCount = pendingEvents.filter(e => e.status === "Pending").length;
+
+      // عدد اليوزرات المختلفين حسب الإيميل
+      const uniqueUsers = [...new Set(pendingEvents.map(e => e.participantEmail))];
+      const totalUsers = uniqueUsers.length;
+
+      document.getElementById("pendingEvents").textContent = pendingCount;
+      document.getElementById("totalUsers").textContent = totalUsers;
+    }
+
+    function loadLatestPending() {
+      const pendingEvents = JSON.parse(localStorage.getItem("pendingEvents")) || [];
+      const tbody = document.querySelector("#latestPendingTable tbody");
+      tbody.innerHTML = "";
+
+      pendingEvents
+        .filter(e => e.status === "Pending")
+        .slice(-5) // آخر 5 تسجيلات
+        .forEach(event => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${event.eventName}</td>
+            <td>${event.category || "General"}</td>
+            <td>${event.date || "N/A"}</td>
+            <td>${event.status}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+    }
+  </script>
+
+</body>
+</html>

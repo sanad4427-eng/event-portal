@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Event Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar Placeholder -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Hero Section -->
+  <section class="hero" style="padding:8rem 1rem; background-image:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80');">
+    <div class="hero-content">
+      <h1>About Our Event Portal</h1>
+      <p class="lead">We provide an easy platform to discover, register, and attend events.</p>
+    </div>
+  </section>
+
+  <!-- About Content -->
+  <section class="p-5 bg-light">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.NkZdK8nvt7RAuOjDcHXdwwHaCv?pid=Api&P=0&h=220" alt="About" class="img-fluid rounded shadow">
+        </div>
+        <div class="col-md-6">
+          <h2>Who We Are</h2>
+          <p>Our Event Management System is designed to simplify event discovery and registration. Whether you're looking for workshops, conferences, or hackathons, our platform helps you find and register quickly.</p>
+          <p>We aim to provide a seamless experience for both participants and organizers, with up-to-date event information and user-friendly interface.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ======= Navbar & Footer HTML =======
+    const navbarHTML = `
+      <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="index.html">Event Management</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact Me</a></li>
+              <li class="nav-item"><a class="nav-link" href="user/login.html">Login</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    `;
+
+    const footerHTML = `
+      <footer>
+        <p>&copy; 2025 Event Management System | All Rights Reserved</p>
+        <div class="social-icons">
+          <a href="#" class="text-white mx-2"><i class="fab fa-facebook fa-lg"></i></a>
+          <a href="#" class="text-white mx-2"><i class="fab fa-twitter fa-lg"></i></a>
+          <a href="#" class="text-white mx-2"><i class="fab fa-instagram fa-lg"></i></a>
+          <a href="#" class="text-white mx-2"><i class="fab fa-linkedin fa-lg"></i></a>
+        </div>
+      </footer>
+    `;
+
+    // ======= إضافة Navbar و Footer =======
+    document.getElementById('navbar-placeholder').innerHTML = navbarHTML;
+    document.getElementById('footer-placeholder').innerHTML = footerHTML;
+
+    // ======= تفعيل الرابط الحالي في Navbar =======
+    const currentPage = window.location.pathname.split("/").pop();
+    document.querySelectorAll('#navbar-placeholder .nav-link').forEach(link => {
+      if(link.getAttribute('href') === currentPage){
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
